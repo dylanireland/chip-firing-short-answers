@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Four short answers on chip-firing, parking functions and brushing"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  This repository has a paper with answers to four questions on chip-firing and its relatives. The degree sequence of
+  the parking functions of a hypergraph need not be log-concave (question of Blanton, Dochtermann, Hong, Oh and Zhan).
+  The Tutte polynomial lies in the ideal of the Tutte polynomials of the contractions at a vertex (conjecture of Perrot
+  and Pham). The stable configurations of a class need not form a chain (against a conjecture of Nguyen and Tran). The
+  brushing number of a regular tournament with n vertices is at most (n^2-4n+7)/4 (conjecture of Howell, Kavirathne and
+  Pike), by a theorem of Reid from 1969. Programs check the results on small cases. Not peer reviewed. The programs are
+  under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International License
+  (CC BY 4.0).
+keywords:
+  - chip-firing
+  - parking function
+  - hypergraph
+  - Tutte polynomial
+  - brushing number
+  - feedback arc set
