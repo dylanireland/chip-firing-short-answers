@@ -14,6 +14,8 @@ open.
 | Can any two stable positions of the same class be compared? | Nguyen and Tran [3], end of the paper | no |
 | Are (n^2 - 4n + 7)/4 brushes always enough for a regular tournament with n players? | Howell, Kavirathne and Pike [4], Conjecture 5.1 | yes |
 
+The paper is on Hexagon: [hexagon:2612.10492](https://hexagonmath.org/2612.10492).
+
 ## 1. Fifteen numbers
 
 The parking functions in question are lists of whole numbers c1, c2, c3 >= 0 that obey some rules. The rules
