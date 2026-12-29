@@ -86,8 +86,7 @@ says in its first lines what it checks.
 
     python3 second_check.py
 
-This checks the same statements in other ways and shares no code with the first programs. Both run on GitHub after
-every change.
+This checks the same statements in other ways and shares no code with the first programs.
 
 The programs only cover small cases. The statements for all networks rest on the proofs, which do not use the programs.
 The one exception is the remark that 12 edges are never enough on four points: this is a result of the search.
