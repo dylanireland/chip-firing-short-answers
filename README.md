@@ -35,7 +35,8 @@ and for the sums 0, 1, 2, ... the counts are
     1, 3, 6, 10, 15, 21, 26, 29, 30, 29, 26, 21, 17, 11, 5.
 
 Near the end, 21 * 21 = 441 is less than 26 * 17 = 442. So the answer is no. A complete search shows that on
-four points 12 edges are never enough for an example.
+four points 12 edges are never enough for an example. Anton Dochtermann asked whether there is also an example in which no
+edge contains another one. There is: 16 points and 13 edges are enough, with the same fifteen numbers.
 
 ## 2. A formula for the Tutte polynomial
 

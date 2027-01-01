@@ -10,7 +10,8 @@ degree sequence counts the parking functions by the sum c_1 + ... + c_n.
 
 What is checked, from these rules and with whole numbers only:
   1. the example with 4 vertices and 13 edges, and the example with 12 vertices and 13 different edges, have the same degree
-     sequence, and this sequence is not log-concave;
+     sequence, and this sequence is not log-concave; the 12 vertices are not a clutter (an edge contains another one), but an
+     example with 16 vertices and 13 edges is one, again with the same sequence;
   2. more copies of the edge {0,3} do not repair it;
   3. on 4 vertices, no hypergraph with at most 12 edges (counted with multiplicity) has a sequence that is not log-concave,
      and up to the names of the vertices the numbers of the example are the only ones with 13 edges.
@@ -74,6 +75,20 @@ def separate(edges, first_new):
     return out, first_new - 1
 
 
+def clutter(edges, first_new):
+    """Every edge that is contained in another one, or repeated, gets a new vertex of its own."""
+    out = []
+    for i, e in enumerate(edges):
+        if any(e <= f for j, f in enumerate(edges) if j != i):
+            e, first_new = e | {first_new}, first_new + 1
+        out.append(e)
+    return out, first_new - 1
+
+
+def is_clutter(edges):
+    return not any(e <= f for i, e in enumerate(edges) for j, f in enumerate(edges) if i != j)
+
+
 def test_examples():
     a = sequence(3, example())
     print('4 vertices, 13 edges:', a)
@@ -84,6 +99,10 @@ def test_examples():
     b = sequence(n, edges)
     assert b == a
     print('12 vertices, 13 different edges: the same sequence')
+    assert not is_clutter(edges)
+    edges, n = clutter(example(), 4)
+    assert len(edges) == 13 and n == 15 and is_clutter(edges) and sequence(n, edges) == a
+    print('16 vertices, 13 edges, no edge contains another one: the same sequence')
     for extra in range(1, 21):
         a = sequence(3, example(extra))
         assert a[-5:] == [26, 21, 17, 11, 5] and len(a) - 4 in failures(a)
